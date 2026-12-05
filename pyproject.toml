@@ -1,0 +1,38 @@
+# nenya-mac: the Metal engine for the Nenya models on Apple silicon, as a wheel (semantic versioning, 1.0.0 first).
+# Pure-Python front end + a prebuilt dylib and Metal kernels in nenya_mac/lib/, compiled from the sources in
+# engine/. build_wheel.sh builds the library, then retags the wheel macosx_11_0_arm64 (the Python code has no compiled
+# extension, so setuptools would otherwise tag it py3-none-any).
+[build-system]
+requires = ["setuptools>=77", "wheel>=0.40"]   # 77: the SPDX license expression (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nenya-mac"
+version = "1.0.2"                       # 1.0 = the Nenya 1 generation; 1.0.1 adds Nenya 1's weights, 1.0.2 lets the Hub count downloads (same engine)
+description = "Metal engine for the Nenya models on Apple silicon"
+readme = "README.md"
+requires-python = ">=3.12"              # tested: 3.12 (macOS 27 on an M4 and an M2 Pro, macOS 14.8 on an M2)
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "numpy",
+    "huggingface_hub",                  # downloads the engine weight file
+]
+
+[project.urls]                          # the PyPI page's project links
+Repository = "https://github.com/contrastivelabs/nenya-metal-engine"
+Homepage = "https://contrastivelabs.ai"
+"Nenya 1" = "https://huggingface.co/contrastivelabs/Nenya-1"
+"Nenya 1 engine weights" = "https://huggingface.co/contrastivelabs/Nenya-1-Metal-8bit"
+"Base model" = "https://huggingface.co/contrastivelabs/Nenya-2.5B-A0.5B-Base"
+"Technical report" = "https://contrastivelabs.ai/research/nenya-technical-report"
+
+[project.optional-dependencies]
+convert = ["torch", "safetensors"]       # python -m nenya_mac.convert: release safetensors -> engine weight file
+test = ["torch", "transformers", "safetensors"]
+
+[tool.setuptools]
+packages = ["nenya_mac", "nenya_mac.lib"]       # lib/: the compiled engine, data only (build_wheel.sh)
+
+[tool.setuptools.package-data]
+"nenya_mac.lib" = ["*.dylib", "*.metal", "*.metallib"]

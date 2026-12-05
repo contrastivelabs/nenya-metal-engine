@@ -1,0 +1,12 @@
+# build outputs (build_wheel.sh): the compiled library and the kernel copy in nenya_mac/lib/, the wheel
+nenya_mac/lib/*.dylib
+nenya_mac/lib/*.metal
+nenya_mac/lib/*.metallib
+build/
+dist/
+*.egg-info/
+old_builds/
+__pycache__/
+.DS_Store
+# engine weight files (hosted on the Hub, never in git)
+*.oe
